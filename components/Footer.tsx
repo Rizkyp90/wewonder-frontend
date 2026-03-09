@@ -1,61 +1,86 @@
+"use client";
+
 import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-50 border-t border-slate-100 pt-24 pb-12">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+    <footer className="bg-white border-t-4 border-black pt-16 pb-8">
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
         
         {/* Brand Section */}
         <div className="md:col-span-2 space-y-6">
           <Link href="/" className="group inline-flex items-center gap-1">
-            <span className="text-3xl font-black text-slate-900 tracking-tighter group-hover:text-blue-600 transition">
+            <span className="text-4xl font-black text-black tracking-tighter group-hover:text-[#FF3131] transition-colors">
               WE WONDER
             </span>
-            <span className="text-blue-600 text-4xl font-black leading-none">.</span>
+            <span className="text-[#FF3131] text-5xl font-black leading-none">.</span>
           </Link>
-          <p className="text-slate-500 max-w-sm leading-relaxed font-medium text-sm">
-            We Create Digital Wonders. Mengubah kompleksitas menjadi kejelasan melalui solusi digital yang sederhana, berdampak, dan terarah.
+          <p className="text-black/60 max-w-sm leading-relaxed font-bold text-sm uppercase tracking-tight">
+            We Create Digital Wonders. Mengubah kompleksitas menjadi kejelasan melalui solusi digital yang <span className="text-black underline decoration-[#FF3131] decoration-2">sederhana, berdampak, dan terarah.</span>
           </p>
-          <div className="flex gap-4">
-            <span className="px-3 py-1 bg-white border border-slate-200 rounded-md text-[10px] font-black uppercase text-slate-400">Simplified</span>
-            <span className="px-3 py-1 bg-white border border-slate-200 rounded-md text-[10px] font-black uppercase text-slate-400">Impactful</span>
+          <div className="flex gap-3">
+            <span className="px-3 py-1 bg-black text-white border-2 border-black text-[10px] font-black uppercase tracking-widest shadow-[4px_4px_0px_0px_rgba(255,49,49,1)]">
+              Simplified
+            </span>
+            <span className="px-3 py-1 bg-white text-black border-2 border-black text-[10px] font-black uppercase tracking-widest shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              Impactful
+            </span>
           </div>
         </div>
 
         {/* Quick Links */}
         <div>
-          <h4 className="text-[10px] font-black text-slate-900 uppercase tracking-[0.3em] mb-8">Explore</h4>
+          <h4 className="text-[12px] font-black text-black uppercase tracking-[0.3em] mb-8 bg-[#FF3131] text-white inline-block px-2">
+            Explore
+          </h4>
           <ul className="space-y-4">
-            <li><Link href="/articles" className="text-slate-400 hover:text-blue-600 text-sm font-bold transition">Digital Articles</Link></li>
-            <li><Link href="/" className="text-slate-400 hover:text-blue-600 text-sm font-bold transition">Curated Templates</Link></li>
-            <li><Link href="/" className="text-slate-400 hover:text-blue-600 text-sm font-bold transition">UI Kits & Assets</Link></li>
+            <li>
+              <Link href="/articles" className="text-black/40 hover:text-black text-sm font-black uppercase transition-all hover:translate-x-2 inline-block">
+                Digital Articles
+              </Link>
+            </li>
+            <li>
+              <Link href="/" className="text-black/40 hover:text-black text-sm font-black uppercase transition-all hover:translate-x-2 inline-block">
+                Curated Templates
+              </Link>
+            </li>
+            <li>
+              <Link href="/" className="text-black/40 hover:text-black text-sm font-black uppercase transition-all hover:translate-x-2 inline-block">
+                UI Kits & Assets
+              </Link>
+            </li>
           </ul>
         </div>
 
         {/* Connect Section */}
         <div>
-          <h4 className="text-[10px] font-black text-slate-900 uppercase tracking-[0.3em] mb-8">Company</h4>
+          <h4 className="text-[12px] font-black text-black uppercase tracking-[0.3em] mb-8 bg-black text-white inline-block px-2">
+            Company
+          </h4>
           <ul className="space-y-4">
-            <li><Link href="/about" className="text-slate-400 hover:text-blue-600 text-sm font-bold transition">Our Philosophy</Link></li>
-            <li><Link href="/contact" className="text-slate-400 hover:text-blue-600 text-sm font-bold transition">Work With Us</Link></li>
+            <li>
+              <Link href="/about" className="text-black/40 hover:text-black text-sm font-black uppercase transition-all hover:translate-x-2 inline-block">
+                Our Philosophy
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="text-black/40 hover:text-black text-sm font-black uppercase transition-all hover:translate-x-2 inline-block">
+                Work With Us
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
 
-      {/* Copyright */}
-      <div className="max-w-7xl mx-auto px-6 pt-10 border-t border-slate-200/50 flex flex-col md:flex-row justify-between items-center gap-6">
-        <div className="flex flex-col gap-1">
-          <p className="text-slate-900 text-[11px] font-black uppercase tracking-widest">
+      {/* Copyright Section - Centered & Compact */}
+      <div className="max-w-7xl mx-auto px-6 pt-8 border-t-2 border-black">
+        <div className="flex flex-col items-center text-center gap-1">
+          <p className="text-black text-[11px] font-black uppercase tracking-[0.2em]">
             © {new Date().getFullYear()} WE WONDER DIGITAL.
           </p>
-          <p className="text-slate-400 text-[10px] font-bold uppercase tracking-tighter">
+          <p className="text-black/40 text-[9px] font-black uppercase tracking-tighter">
             We Create Digital Wonders — Formerly WW.
           </p>
-        </div>
-        
-        <div className="flex items-center gap-4">
-            <div className="h-1 w-8 bg-blue-600 rounded-full"></div>
-            <span className="text-slate-400 text-[10px] font-black uppercase tracking-tighter">Powered by Next.js & We Wonder Team</span>
         </div>
       </div>
     </footer>

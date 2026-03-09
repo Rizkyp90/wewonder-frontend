@@ -1,110 +1,127 @@
-import { getTemplates } from "@/lib/api"; // Kamu bisa buat getArticles di lib/api nanti
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import LoadingState from "@/components/LoadingState";
 
-// Mock data sementara jika API Articles belum siap, agar kamu bisa lihat hasilnya
-const mockArticles = [
-    {
-        id: 1,
-        title: "Mengubah Kompleksitas Digital Menjadi Solusi Sederhana",
-        excerpt: "Dunia digital seringkali membingungkan. Di We Wonder, kami percaya kejelasan adalah kunci utama kesuksesan.",
-        date: "March 1, 2026",
-        category: "Philosophy",
-        slug: "complexity-to-clarity"
-    },
-    {
-        id: 2,
-        title: "Kenapa Template Next.js 15 Begitu Cepat?",
-        excerpt: "Eksplorasi fitur terbaru Next.js 15 dan bagaimana ia membantu performa bisnis digital kamu.",
-        date: "Feb 28, 2026",
-        category: "Tech Update",
-        slug: "nextjs-15-performance"
-    },
-    {
-        id: 3,
-        title: "Membangun Brand Identity yang Berdampak",
-        excerpt: "Lebih dari sekadar logo, brand adalah komitmen. Simak cara We Wonder membangun identitas.",
-        date: "Feb 25, 2026",
-        category: "Branding",
-        slug: "impactful-branding"
-    }
-];
+export default function ArticlesPage() {
+    const [articles, setArticles] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
 
-export default async function ArticlesPage() {
-    // Nantinya di sini: const articles = await getArticles();
-    const articles = mockArticles; 
+    useEffect(() => {
+        const fetchArticles = async () => {
+            try {
+                setLoading(true);
+                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/articles`, {
+                    headers: {
+                        "ngrok-skip-browser-warning": "true",
+                    },
+                });
+                const result = await response.json();
+                // Sesuaikan result.data jika API kamu membungkusnya dalam objek data
+                setArticles(result.data || result);
+            } catch (error) {
+                console.error("Error fetching articles:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchArticles();
+    }, []);
+
+    if (loading) return <LoadingState message="Reading the Journal..." />;
 
     return (
-        <main className="bg-white min-h-screen pb-20">
-            {/* Hero Section Articles */}
-            <section className="bg-slate-50 py-24 px-6">
-                <div className="max-w-4xl mx-auto text-center">
-                    <span className="text-blue-600 font-black text-xs uppercase tracking-[0.3em] mb-4 block">
+        <main className="bg-[#FDFDFD] min-h-screen pb-20 text-black">
+            {/* Hero Section - Brutalist Style */}
+            <section className="bg-white border-b-4 border-black py-32 px-6">
+                <div className="max-w-6xl mx-auto">
+                    <span className="bg-[#FF3131] text-white font-black text-[10px] uppercase tracking-[0.4em] px-4 py-2 border-2 border-black inline-block mb-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                         We Wonder Journal
                     </span>
-                    <h1 className="text-5xl md:text-6xl font-black text-slate-900 mb-6 tracking-tighter">
-                        Insights & <span className="text-blue-600">Wonders.</span>
+                    <h1 className="text-6xl md:text-8xl font-black mb-8 tracking-tighter uppercase italic leading-[0.85]">
+                        Insights & <br/><span className="text-[#FF3131]">Wonders.</span>
                     </h1>
-                    <p className="text-slate-500 text-lg font-medium max-w-xl mx-auto leading-relaxed">
+                    <p className="text-xl font-bold max-w-2xl leading-tight uppercase italic text-black/60">
                         Eksplorasi ide, panduan teknologi, dan pemikiran kami dalam menciptakan kejelasan di dunia digital.
                     </p>
                 </div>
             </section>
 
             {/* Articles List */}
-            <section className="max-w-5xl mx-auto py-20 px-6">
-                <div className="space-y-20">
-                    {articles.map((post) => (
-                        <article key={post.id} className="group grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                            {/* Date & Category */}
-                            <div className="md:col-span-3 pt-2">
-                                <div className="flex flex-col gap-1">
-                                    <span className="text-slate-900 font-black text-xs uppercase tracking-widest">{post.category}</span>
-                                    <span className="text-slate-400 text-xs font-bold uppercase tracking-tighter">{post.date}</span>
+            <section className="max-w-6xl mx-auto py-24 px-6">
+                <div className="grid grid-cols-1 gap-16">
+                    {articles.length > 0 ? (
+                        articles.map((post) => (
+                            <article key={post.id} className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b-4 border-black pb-16">
+                                {/* Date & Category */}
+                                <div className="lg:col-span-3">
+                                    <div className="flex flex-col gap-2">
+                                        <span className="text-[#FF3131] font-black text-xs uppercase tracking-widest italic">
+                                            {post.category?.name || post.category || "General"}
+                                        </span>
+                                        <span className="text-black font-black text-xs uppercase tracking-tighter opacity-40">
+                                            {new Date(post.created_at).toLocaleDateString('en-US', { 
+                                                month: 'long', 
+                                                day: 'numeric', 
+                                                year: 'numeric' 
+                                            })}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
 
-                            {/* Content Preview */}
-                            <div className="md:col-span-9">
-                                <Link href={`/articles/${post.slug}`}>
-                                    <h2 className="text-3xl font-black text-slate-900 mb-4 group-hover:text-blue-600 transition-colors duration-300 leading-tight tracking-tight">
-                                        {post.title}
-                                    </h2>
-                                </Link>
-                                <p className="text-slate-500 text-lg leading-relaxed mb-6 font-medium italic">
-                                    "{post.excerpt}"
-                                </p>
-                                <Link 
-                                    href={`/articles/${post.slug}`}
-                                    className="inline-flex items-center gap-2 text-blue-600 font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all"
-                                >
-                                    Read Full Story 
-                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                    </svg>
-                                </Link>
-                            </div>
-                        </article>
-                    ))}
+                                {/* Content Preview */}
+                                <div className="lg:col-span-9 space-y-6">
+                                    <Link href={`/articles/${post.slug}`}>
+                                        <h2 className="text-3xl md:text-5xl font-black hover:text-[#FF3131] transition-colors duration-300 leading-none tracking-tighter uppercase italic">
+                                            {post.title}
+                                        </h2>
+                                    </Link>
+                                    <p className="text-lg font-bold leading-snug uppercase italic text-black/80 max-w-3xl">
+                                        "{post.excerpt || post.content?.substring(0, 150)}..."
+                                    </p>
+                                    <Link 
+                                        href={`/articles/${post.slug}`}
+                                        className="inline-flex items-center gap-4 bg-black text-white px-6 py-3 font-black text-xs uppercase tracking-widest hover:bg-[#FF3131] transition-all shadow-[6px_6px_0px_0px_rgba(0,0,0,0.2)] hover:shadow-none translate-x-0 translate-y-0 hover:translate-x-1 hover:translate-y-1"
+                                    >
+                                        Read Full Story 
+                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="4">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                        </svg>
+                                    </Link>
+                                </div>
+                            </article>
+                        ))
+                    ) : (
+                        <div className="text-center py-20">
+                            <h2 className="text-2xl font-black uppercase italic">No articles found.</h2>
+                        </div>
+                    )}
                 </div>
 
-                {/* Newsletter Box - Mengurai Kebingungan */}
-                <div className="mt-32 p-12 bg-slate-900 rounded-[3rem] text-center relative overflow-hidden shadow-2xl shadow-blue-200">
-                    <div className="relative z-10">
-                        <h3 className="text-3xl font-black text-white mb-4 tracking-tighter">Stay Wondered.</h3>
-                        <p className="text-slate-400 max-w-sm mx-auto mb-8 font-medium">Dapatkan update mingguan untuk mengurai kompleksitas digital kamu.</p>
-                        <div className="flex max-w-md mx-auto gap-2">
+                {/* Newsletter Box */}
+                <div className="mt-40 p-10 md:p-20 bg-[#FF3131] border-4 border-black shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+                    <div className="relative z-10 flex flex-col items-center text-center">
+                        <h3 className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter uppercase italic leading-none">Stay <br/>Wondered.</h3>
+                        <p className="text-white font-black uppercase italic mb-10 max-w-md text-sm tracking-wide">Dapatkan update mingguan untuk mengurai kompleksitas digital kamu.</p>
+                        
+                        <div className="flex flex-col md:flex-row w-full max-w-xl gap-4">
                             <input 
                                 type="email" 
-                                placeholder="Your email address" 
-                                className="flex-1 px-6 py-4 rounded-2xl bg-white/10 border border-white/10 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                                placeholder="YOUR EMAIL ADDRESS" 
+                                className="flex-1 px-6 py-5 border-4 border-black bg-white text-black font-black uppercase placeholder:text-black/30 focus:outline-none"
                             />
-                            <button className="bg-blue-600 text-white px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-white hover:text-blue-600 transition">
-                                Join
+                            <button className="bg-black text-white px-10 py-5 border-4 border-black font-black text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-[6px_6px_0px_0px_rgba(255,255,255,0.3)]">
+                                Subscribe
                             </button>
                         </div>
                     </div>
-                    {/* Efek dekoratif abstrak */}
-                    <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-600/20 blur-3xl rounded-full"></div>
+                    <div className="absolute top-0 right-0 p-4 opacity-10">
+                         <svg className="w-64 h-64 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13 14.725V21h-2v-6.275L5.039 18.5 4 16.768l6-3.464V6.304L4 2.84 5.039 1.107 11 4.544V2h2v2.544l5.961-3.437L20 2.84l-6 3.464v6.999l6 3.465-1.039 1.732L13 14.725z"/>
+                         </svg>
+                    </div>
                 </div>
             </section>
         </main>
